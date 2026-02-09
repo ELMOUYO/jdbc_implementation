@@ -13,19 +13,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package de.schauderhaft.threeway;
+package de.schauderhaft.threeway.yem;
 
-import org.springframework.data.annotation.Id;
+import org.springframework.data.repository.CrudRepository;
 
-public class Course {
-
-	@Id
-	Long id;
-	String name;
-
-	static Course create(String name) {
-		Course course = new Course();
-		course.name = name;
-		return course;
-	}
+public interface SiteRepository extends CrudRepository<Site, Long> {
 }

@@ -13,23 +13,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package de.schauderhaft.threeway;
+package de.schauderhaft.threeway.yem;
 
-import org.springframework.data.annotation.Id;
-import org.springframework.data.jdbc.core.mapping.AggregateReference;
-import org.springframework.data.relational.core.mapping.MappedCollection;
-import org.springframework.data.relational.core.mapping.Table;
+import org.springframework.data.repository.CrudRepository;
 
-import java.util.List;
-
-@Table("STUDENT_COURSE")
-class CourseRef {
-
-	@Id // work around for issue https://github.com/spring-projects/spring-data-jdbc/issues/1139
-	Long Id;
-
-	AggregateReference<Course,Long> courseId;
-
-	@MappedCollection(idColumn = "STUDENT_COURSE_ID", keyColumn = "INDEX")
-	List<TestScore> testScores;
+public interface IndicateurRepository extends CrudRepository<Indicateur, Long> {
+	Indicateur findByName(String name);
 }
