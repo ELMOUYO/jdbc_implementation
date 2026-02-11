@@ -35,9 +35,10 @@ public class Site {
      * The aggregate root should take care of whatever logic is necessary to add a
      * course.
      */
-    public void addIndicateur(Indicateur indicateur) {
+    public void addIndicateur(Indicateur indicateur, String valeur) {
         final IndicateurRef indicateurRef = new IndicateurRef();
         indicateurRef.indicateurId = AggregateReference.to(indicateur.id);
+        indicateurRef.valeur = valeur;
         indicateurRefs.add(indicateurRef);
     }
 

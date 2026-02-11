@@ -4,7 +4,7 @@ import java.util.List;
 
 public class SiteRequest {
     private String numero;
-    private List<Long> indicateurIds;
+    private List<IndicateurLink> indicateurs;
 
     public String getNumero() {
         return numero;
@@ -14,11 +14,32 @@ public class SiteRequest {
         this.numero = numero;
     }
 
-    public List<Long> getIndicateurIds() {
-        return indicateurIds;
+    public List<IndicateurLink> getIndicateurs() {
+        return indicateurs;
     }
 
-    public void setIndicateurIds(List<Long> indicateurIds) {
-        this.indicateurIds = indicateurIds;
+    public void setIndicateurs(List<IndicateurLink> indicateurs) {
+        this.indicateurs = indicateurs;
+    }
+
+    public static class IndicateurLink {
+        private Long id;
+        private String valeur;
+
+        public Long getId() {
+            return id;
+        }
+
+        public void setId(Long id) {
+            this.id = id;
+        }
+
+        public String getValeur() {
+            return valeur;
+        }
+
+        public void setValeur(String valeur) {
+            this.valeur = valeur;
+        }
     }
 }

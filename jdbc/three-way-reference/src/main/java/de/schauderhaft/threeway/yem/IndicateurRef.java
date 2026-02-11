@@ -11,8 +11,13 @@ public class IndicateurRef {
     Long id;
 
     AggregateReference<Indicateur, Long> indicateurId;
+    String valeur;
 
     public Long getIndicateurId() {
         return indicateurId.getId();
+    }
+
+    public String getValeur() {
+        return valeur;
     }
 }

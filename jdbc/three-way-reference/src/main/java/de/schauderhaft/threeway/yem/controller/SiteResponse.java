@@ -7,9 +7,9 @@ import java.util.List;
 public class SiteResponse {
     private Long id;
     private String numero;
-    private List<Indicateur> indicateurs;
+    private List<IndicateurDto> indicateurs;
 
-    public SiteResponse(Long id, String numero, List<Indicateur> indicateurs) {
+    public SiteResponse(Long id, String numero, List<IndicateurDto> indicateurs) {
         this.id = id;
         this.numero = numero;
         this.indicateurs = indicateurs;
@@ -31,11 +31,35 @@ public class SiteResponse {
         this.numero = numero;
     }
 
-    public List<Indicateur> getIndicateurs() {
+    public List<IndicateurDto> getIndicateurs() {
         return indicateurs;
     }
 
-    public void setIndicateurs(List<Indicateur> indicateurs) {
+    public void setIndicateurs(List<IndicateurDto> indicateurs) {
         this.indicateurs = indicateurs;
+    }
+
+    public static class IndicateurDto {
+        private Long id;
+        private String name;
+        private String value;
+
+        public IndicateurDto(Long id, String name, String value) {
+            this.id = id;
+            this.name = name;
+            this.value = value;
+        }
+
+        public Long getId() {
+            return id;
+        }
+
+        public String getName() {
+            return name;
+        }
+
+        public String getValue() {
+            return value;
+        }
     }
 }

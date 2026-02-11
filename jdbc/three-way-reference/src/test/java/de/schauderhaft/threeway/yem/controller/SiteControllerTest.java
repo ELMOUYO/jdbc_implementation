@@ -37,7 +37,11 @@ class SiteControllerTest {
     void createSite_WithInvalidIndicateurId_ReturnsBadRequest() throws Exception {
         SiteRequest request = new SiteRequest();
         request.setNumero("S001");
-        request.setIndicateurIds(Collections.singletonList(0L)); // Invalid ID
+
+        SiteRequest.IndicateurLink link = new SiteRequest.IndicateurLink();
+        link.setId(0L);
+        link.setValeur("test");
+        request.setIndicateurs(Collections.singletonList(link));
 
         mockMvc.perform(post("/sites")
                 .contentType(MediaType.APPLICATION_JSON)
@@ -55,7 +59,11 @@ class SiteControllerTest {
         // 2. Create Site with valid ID
         SiteRequest request = new SiteRequest();
         request.setNumero("S002");
-        request.setIndicateurIds(Collections.singletonList(validId));
+
+        SiteRequest.IndicateurLink link = new SiteRequest.IndicateurLink();
+        link.setId(validId);
+        link.setValeur("100");
+        request.setIndicateurs(Collections.singletonList(link));
 
         mockMvc.perform(post("/sites")
                 .contentType(MediaType.APPLICATION_JSON)

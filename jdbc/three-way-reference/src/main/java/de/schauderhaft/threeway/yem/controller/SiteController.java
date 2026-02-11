@@ -43,12 +43,12 @@ public class SiteController {
     public SiteResponse createSite(@RequestBody SiteRequest siteRequest) {
         Site site = Site.create(siteRequest.getNumero());
 
-        if (siteRequest.getIndicateurIds() != null) {
-            for (Long indicateurId : siteRequest.getIndicateurIds()) {
-                de.schauderhaft.threeway.yem.Indicateur indicateur = indicateurRepository.findById(indicateurId)
+        if (siteRequest.getIndicateurs() != null) {
+            for (SiteRequest.IndicateurLink link : siteRequest.getIndicateurs()) {
+                de.schauderhaft.threeway.yem.Indicateur indicateur = indicateurRepository.findById(link.getId())
                         .orElseThrow(() -> new ResponseStatusException(HttpStatus.BAD_REQUEST,
-                                "Indicateur not found with ID: " + indicateurId));
-                site.addIndicateur(indicateur);
+                                "Indicateur not found with ID: " + link.getId()));
+                site.addIndicateur(indicateur, link.getValeur());
             }
         }
 
@@ -88,10 +88,13 @@ public class SiteController {
     }
 
     private SiteResponse mapToResponse(Site site) {
-        List<de.schauderhaft.threeway.yem.Indicateur> indicateurs = new ArrayList<>();
+        List<SiteResponse.IndicateurDto> indicateurs = new ArrayList<>();
         if (site.getIndicateurRefs() != null) {
             for (de.schauderhaft.threeway.yem.IndicateurRef ref : site.getIndicateurRefs()) {
-                indicateurRepository.findById(ref.getIndicateurId()).ifPresent(indicateurs::add);
+                indicateurRepository.findById(ref.getIndicateurId()).ifPresent(indicateur -> {
+                    indicateurs.add(
+                            new SiteResponse.IndicateurDto(indicateur.getId(), indicateur.getName(), ref.getValeur()));
+                });
             }
         }
         return new SiteResponse(site.getId(), site.getNumero(), indicateurs);

@@ -30,9 +30,9 @@ class SiteRepositoryTest {
 
 		jens = Site.create("Jens");
 
-		jens.addIndicateur(physics);
-		jens.addIndicateur(math);
-		jens.addIndicateur(informatics);
+		jens.addIndicateur(physics, "12");
+		jens.addIndicateur(math, "10");
+		jens.addIndicateur(informatics, "11");
 
 		jens = sites.save(jens);
 	}
